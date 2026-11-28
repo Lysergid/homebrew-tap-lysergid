@@ -20,7 +20,7 @@ class Z3Prebuilt < Formula
     include.install Dir["include/*"]
     system "codesign", "--force", "--sign", "-", bin/"z3"
     macho = MachO.open(lib/"libz3.dylib")
-    macho.dylib_id = "#{opt_lib}/libz3.dylib"
+    macho.dylib_id = "#{opt_prefix}/lib/libz3.dylib"    
     macho.write!
   end
 
