@@ -4,7 +4,7 @@
 require "macho"
 
 # Prebuilt Z3 5.3.3 binaries for macOS arm64, with libraries and headers.
-class Z3Prebuilt < Formula
+class Z3 < Formula
   desc "Prebuilt Z3 SMT solver binary (arm64)"
   homepage "https://github.com/Z3Prover/z3"
   url "https://github.com/Z3Prover/z3/releases/download/z3-5.3.3/z3-5.3.3-arm64-osx-13.3.zip"
