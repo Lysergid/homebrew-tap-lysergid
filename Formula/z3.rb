@@ -16,12 +16,14 @@ class Z3 < Formula
 
   def install
     bin.install "bin/z3"
-    lib.install Dir["lib/*"]
+    # lib.install Dir["lib/*"]
+    lib.install "bin/libz3.a", "bin/libz3.dylib", "bin/libz3java.dylib"
     include.install Dir["include/*"]
-    system "codesign", "--force", "--sign", "-", bin/"z3"
     macho = MachO.open(lib/"libz3.dylib")
-    macho.dylib_id = "#{opt_prefix}/lib/libz3.dylib"    
+    macho.dylib_id = "#{opt_prefix}/lib/libz3.dylib"
     macho.write!
+    system "codesign", "--force", "--sign", "-", lib/"libz3.dylib"
+    system "codesign", "--force", "--sign", "-", bin/"z3"
   end
 
   def caveats
