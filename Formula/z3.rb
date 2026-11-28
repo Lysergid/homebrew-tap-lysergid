@@ -24,8 +24,6 @@ class Z3Prebuilt < Formula
     macho.write!
   end
 
-  system "install_name_tool", "-id", "#{opt_lib}/libz3.dylib", lib/"libz3.dylib"
-
   def caveats
     <<~EOS
       Add this to your shell profile (~/.zshrc) so gems can find Z3:
