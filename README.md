@@ -1,3 +1,5 @@
+
+## z3 5.3.3 arm64 MacOS Sonoma
 A Homebrew formula that installs the prebuilt z3 5.3.3 release from the official Z3 GitHub releases.
 
 I created it for myself to install z3 specifically for MacOS Sonoma. 
