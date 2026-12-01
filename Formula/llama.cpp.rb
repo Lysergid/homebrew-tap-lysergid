@@ -27,7 +27,9 @@ class LlamaCpp < Formula
   end
 
   depends_on "cmake" => [:build, :test]
-  depends_on "ggml" # NOTE: reject all PRs that try to bundle ggml
+  # Pinned to this tap's ggml 0.23.0, which the prebuilt bottle links against
+  # (libggml.0.dylib). Do not fall back to homebrew/core's ggml 1.x.
+  depends_on "lysergid/tap-lysergid/ggml"
   depends_on "openssl@3"
 
   def install
